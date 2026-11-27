@@ -39,8 +39,20 @@
 <div id="wait"><img src="apple-touch-icon.png" alt="Travesia GC"></div>
 <script>
   var APP = 'https://script.google.com/macros/s/AKfycbxKUmZOgNzY04rgBFDmBwGHtM1HzLVJwFy5PCbcTcuT3IRTznmafWs-LslzaT1JzFMVNw/exec';
+
+  // La portada pasa su propio ?v=2 a la app. Así la versión nueva se
+  // puede abrir (y guardar en la pantalla de inicio) con su ícono, sin
+  // tocar la dirección que usa Claudia. Cuando la nueva reemplace a la
+  // vieja, esto sobra y se borra.
+  var nueva = /(?:^|[?&])v=2(?:&|$)/.test(location.search);
+  if (nueva) {
+    document.title = 'Travesia 2';
+    var t = document.querySelector('meta[name="apple-mobile-web-app-title"]');
+    if (t) t.content = 'Travesia 2';
+  }
+
   var f = document.createElement('iframe');
-  f.src = APP;
+  f.src = APP + (nueva ? '?v=2' : '');
   f.title = 'Travesia GC';
   f.allow = 'clipboard-write';
   f.onload = function () { document.getElementById('wait').className = 'gone'; };
